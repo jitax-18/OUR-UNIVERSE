@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#170b25">
+<title>Our Little Universe ✨</title>
+<style>
+:root{--pink:#ff8db8;--rose:#ff4f91;--cream:#fff2f7;--ink:#1b1028;--glass:rgba(255,255,255,.11)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#10091d;color:#fff7fb;font-family:Georgia,'Times New Roman',serif;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;z-index:-3;background:radial-gradient(circle at 15% 15%,#63345c 0,transparent 32%),radial-gradient(circle at 85% 70%,#34275d 0,transparent 38%),linear-gradient(135deg,#10091d,#24102c 55%,#10091d)}
+#stars,.floaties{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:-1}.star{position:absolute;width:3px;height:3px;background:#fff;border-radius:50%;box-shadow:0 0 12px #ffd4e6;animation:twinkle 2s infinite alternate}
+@keyframes twinkle{to{opacity:.2;transform:scale(.4)}}@keyframes drift{0%{transform:translateY(110vh) rotate(0);opacity:0}10%{opacity:.8}90%{opacity:.8}100%{transform:translateY(-15vh) rotate(360deg);opacity:0}}
+@keyframes pulse{50%{transform:scale(1.08);filter:drop-shadow(0 0 24px #ff78ac)}}@keyframes rise{from{opacity:0;transform:translateY(35px)}to{opacity:1;transform:none}}@keyframes glow{50%{box-shadow:0 0 34px #ff72aa}}
+.float{position:absolute;bottom:-50px;animation:drift linear infinite;font-size:22px;opacity:.7}
+nav{position:sticky;top:0;z-index:10;display:flex;justify-content:center;gap:8px;flex-wrap:wrap;padding:12px;background:#130a20c9;backdrop-filter:blur(16px);border-bottom:1px solid #ffffff18}
+nav button,.btn{border:1px solid #ff9cc455;background:#ffffff10;color:#fff;border-radius:99px;padding:11px 17px;font:inherit;cursor:pointer;transition:.25s}
+nav button:hover,.btn:hover{background:#ff6fa7;color:#210d20;transform:translateY(-2px)}
+section{min-height:90vh;padding:80px 20px;display:flex;align-items:center;justify-content:center;position:relative}
+.wrap{width:min(100%,980px);text-align:center;animation:rise .9s both}
+.eyebrow{letter-spacing:4px;text-transform:uppercase;color:#ffc0d8;font:11px Arial,sans-serif}
+h1{font-size:clamp(3rem,10vw,7rem);line-height:.95;margin:18px 0;background:linear-gradient(120deg,#fff,#ff9dc4,#ffe1a8);background-clip:text;color:transparent;text-shadow:0 0 40px #ff8bb455}
+h2{font-size:clamp(2rem,6vw,4rem);margin:10px 0 20px;color:#ffd5e5}
+p{font-size:clamp(1rem,2.4vw,1.25rem);line-height:1.8;color:#f9dce8}
+.card{background:var(--glass);border:1px solid #ffffff25;border-radius:28px;padding:clamp(20px,4vw,38px);backdrop-filter:blur(18px);box-shadow:0 20px 70px #0005}
+.hero-photo{width:min(72vw,390px);height:min(72vw,390px);object-fit:cover;border-radius:50%;border:5px solid #ffd2e5;box-shadow:0 0 0 12px #ff9ac51a,0 0 65px #ff77ac66;animation:pulse 4s infinite;margin:25px auto}
+.small{font:12px Arial,sans-serif;color:#e9b9ce;letter-spacing:1px}
+.gate{position:fixed;inset:0;z-index:99;background:radial-gradient(circle at 50% 30%,#63324f,#170b25 65%);display:grid;place-items:center;padding:20px;transition:opacity .7s,visibility .7s}
+.gate.hide{opacity:0;visibility:hidden}.gatebox{width:min(100%,440px);text-align:center;padding:35px 25px;border:1px solid #ffffff35;border-radius:30px;background:#ffffff12;backdrop-filter:blur(20px);box-shadow:0 0 70px #ff70a733}
+input{width:100%;padding:15px;border-radius:14px;border:1px solid #ff9fc7;background:#1b1028;color:white;text-align:center;font-size:18px;outline:none;margin:12px 0}
+.err{height:22px;color:#ffb6cb;font:13px Arial,sans-serif}
+.hidden{display:none!important}.photo-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px;margin-top:25px}
+.photo{background:#fff;padding:10px 10px 34px;border-radius:7px;transform:rotate(var(--tilt));box-shadow:0 18px 35px #0007;transition:.35s;color:#542a43}
+.photo:hover{transform:rotate(0) scale(1.04);z-index:2}.photo img{width:100%;height:280px;object-fit:cover}.photo span{display:block;padding-top:10px;font-style:italic}
+.timeline{display:grid;gap:16px;text-align:left;margin-top:28px}.moment{padding:18px 20px;border-left:3px solid #ff8db8;background:#ffffff0d;border-radius:0 16px 16px 0}
+.heart{font-size:90px;display:inline-block;animation:pulse 1.5s infinite}.letter{max-width:720px;margin:auto;text-align:left}
+footer{text-align:center;padding:35px 15px;color:#d9a8bf;font:12px Arial,sans-serif}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:30}
+@media(max-width:600px){section{padding:60px 15px;min-height:85vh}nav{gap:5px}nav button{padding:9px 12px;font-size:12px}.photo img{height:240px}}
+</style></head>
+<body>
+<div id="stars"></div><div class="floaties" id="floaties"></div><canvas id="confetti"></canvas>
+<div class="gate" id="gate"><div class="gatebox">
+<div style="font-size:42px">💌</div><div class="eyebrow">a little surprise for one special girl</div>
+<h2 style="margin:12px 0">For my Mishu</h2><p>Before you enter our little universe, unlock the first secret.</p>
+<input id="pass" type="password" placeholder="Enter our secret password" autocomplete="off">
+<button class="btn" onclick="unlock()">Unlock my heart ✨</button><div class="err" id="err"></div>
+<div class="small">hint: the day we met · just the number</div>
+</div></div>
+<nav><button onclick="go('home')">♡ Home</button><button onclick="gateNext('story')">Our story</button><button onclick="gateNext('gallery')">Memories</button><button onclick="gateNext('letter')">A letter</button><button onclick="gateNext('newyear')">2027 ✨</button></nav>
+<main>
+<section id="home"><div class="wrap">
+<div class="eyebrow">JITAX ♡ MAHI · FIVE MONTHS OF US</div><h1>Our Little<br>Universe</h1>
+<p>To my Mishu, my favourite person, my sweetest plot twist.</p>
+<img class="hero-photo" src="assets/hero.jpg" alt="Our first photo together">
+<div><button class="btn" onclick="go('story')">Come, let's relive us ↓</button></div>
+<p class="small">31.12.2026 → a new year, and still my favourite us.</p>
+</div></section>
+<section id="story"><div class="wrap card">
+<div class="eyebrow">CHAPTER ONE · THE BEGINNING</div><h2>Five months of us 💗</h2>
+<p>From 1 August 2026, life quietly started giving me more reasons to smile.</p>
+<div class="timeline">
+<div class="moment"><b>01 AUG 2026</b><br>Our little forever story began. The day you became my Mahi.</div>
+<div class="moment"><b>23 AUG 2026</b><br>Our first kiss — a memory my heart keeps replaying.</div>
+<div class="moment"><b>24 AUG 2026</b><br>That bench, that cuddle, and a moment I wish I could pause.</div>
+<div class="moment"><b>EVERY DAY AFTER</b><br>The silly talks, tiny fights, laughter, making up, and choosing each other again.</div>
+</div><p>Five months down. So many beautiful chapters still waiting.</p>
+<button class="btn" onclick="gateNext('gallery')">Unlock our memories 🔐</button>
+</div></section>
+<section id="gallery"><div class="wrap">
+<div class="eyebrow">CHAPTER TWO · LITTLE TIME CAPSULES</div><h2>My favourite kind of memories</h2>
+<p>Every picture has a feeling. Every feeling has you in it.</p>
+<div class="photo-grid">
+<div class="photo" style="--tilt:-2deg"><img src="assets/memory-kiss.jpg" alt="A sweet moment together"><span>Just us, being us ♡</span></div>
+<div class="photo" style="--tilt:2deg"><img src="assets/mishu-portrait.jpg" alt="Mishu"><span>My pretty Mishu</span></div>
+<div class="photo" style="--tilt:-1deg"><img src="assets/memory-festive.jpg" alt="A festive memory together"><span>One for the scrapbook</span></div>
+<div class="photo" style="--tilt:2deg"><img src="assets/memory-tender.jpg" alt="A tender moment"><span>Little moments, big feelings</span></div>
+<div class="photo" style="--tilt:-2deg"><img src="assets/memory-together.jpg" alt="Together"><span>My favourite place is beside you</span></div>
+</div><p>And the best photo is still the one we haven't taken yet.</p>
+<button class="btn" onclick="gateNext('letter')">One more secret… 🔐</button>
+</div></section>
+<section id="letter"><div class="wrap card letter">
+<div class="eyebrow">CHAPTER THREE · FROM YOUR DIKRO</div><h2>My Mishu,</h2>
+<p>These five months have not been perfect, Mishu. Last month especially, we fought a lot, sometimes over little things and sometimes because we did not know how to explain what we were feeling. But even through those difficult days, we are still here — still learning, still understanding, and still building something together instead of walking away. I do not want us to be a couple that never fights; I want us to become two people who learn how to listen, grow, apologise, and choose each other with more care.</p>
+<p>I love your smile, your little reactions, your silly side, and even the moments when you become my little crybaby. I don't need every day to be perfect. I just want us to keep growing, understanding each other, laughing together and making memories.</p>
+<p>Whenever the world feels too loud, I hope you remember that you have someone cheering for you, caring for you, and choosing you.</p>
+<p style="text-align:right">Always yours,<br><b>Jitax — your Dikro ❤️</b></p>
+<button class="btn" onclick="gateNext('newyear')">Open your New Year surprise 🔐</button>
+</div></section>
+<section id="newyear"><div class="wrap">
+<div class="eyebrow">A BRAND NEW CHAPTER · 2027</div><h1>Happy New<br>Year, Mishu!</h1>
+<div class="heart">💗</div><h2>365 new days.<br>One favourite person.</h2>
+<p>May this year bring you peace, good health, confidence, happiness and every little thing your heart has been wishing for.</p>
+<p>And selfishly, I hope it brings us more dates, more hugs, more adventures, more laughter and many more anniversaries.</p>
+<p style="font-size:1.5rem;color:#ffd2e5">Five months down. Forever to go. ✨</p>
+<button class="btn" onclick="celebrate()">Make a wish with me 🎆</button>
+<p class="small">P.S. Press the music button and play our song from your device.</p>
+<label class="btn" for="songFile">♫ Choose our song</label><input id="songFile" type="file" accept="audio/*" style="display:none">
+<audio id="song" controls style="display:block;max-width:100%;margin:20px auto"></audio>
+</div></section>
+</main><footer>Made with all my love · Jitax ♡ Mahi · 01.01.2027</footer>
+<script>
+const codes={story:"MISHU",gallery:"ESHAAS",letter:"∞",newyear:"∞"};
+let unlocked=new Set(["home"]),pending="";
+const gate=document.getElementById("gate");
+function unlock(){let v=document.getElementById("pass").value.trim().toUpperCase();if(v==="18"){gate.classList.add("hide");document.getElementById("pass").value="";document.getElementById("err").textContent="";}else{document.getElementById("err").textContent="Hint: the day we met 💗";}}
+function gateNext(id){if(unlocked.has(id)){go(id);return;}pending=id;document.getElementById("pass").value="";document.getElementById("err").textContent=hintFor(id);gate.classList.remove("hide");}
+function go(id){document.getElementById(id).scrollIntoView({behavior:"smooth"});}
+function hintFor(id){return ({story:"Hint: the secret name I call you 💗",gallery:"Hint: your favourite song 🎶",letter:"Hint: the symbol that means forever ♾️",newyear:"Hint: the symbol that means forever ♾️"})[id]||"A little secret for you 💞";}
+function checkGate(){let v=document.getElementById("pass").value.trim().toUpperCase();if(pending && codes[pending]===v){unlocked.add(pending);gate.classList.add("hide");go(pending);pending="";document.getElementById("pass").value="";document.getElementById("err").textContent="";}else if(pending){document.getElementById("err").textContent=hintFor(pending);}}
+document.getElementById("pass").addEventListener("keydown",e=>{if(e.key==="Enter"){if(pending)checkGate();else unlock();}});
+function seed(){let s=document.getElementById("stars"),f=document.getElementById("floaties");for(let i=0;i<95;i++){let d=document.createElement("i");d.className="star";d.style.left=Math.random()*100+"%";d.style.top=Math.random()*100+"%";d.style.animationDelay=Math.random()*3+"s";s.appendChild(d);}for(let i=0;i<22;i++){let d=document.createElement("span");d.className="float";d.textContent=["♡","✦","💗","✧"][i%4];d.style.left=Math.random()*100+"%";d.style.animationDuration=(12+Math.random()*18)+"s";d.style.animationDelay=(-Math.random()*20)+"s";f.appendChild(d);}}
+seed();
+document.getElementById("songFile").addEventListener("change",e=>{let f=e.target.files[0];if(f){let a=document.getElementById("song");a.src=URL.createObjectURL(f);a.play().catch(()=>{});}});
+function celebrate(){let c=document.getElementById("confetti"),ctx=c.getContext("2d");c.width=innerWidth;c.height=innerHeight;let bits=Array.from({length:180},()=>({x:Math.random()*c.width,y:-20-Math.random()*c.height,v:2+Math.random()*5,r:2+Math.random()*4,a:Math.random()*6.28,t:Math.random()*90}));let n=0;function frame(){ctx.clearRect(0,0,c.width,c.height);bits.forEach(b=>{b.y+=b.v;b.x+=Math.sin(b.a+=.04)*2;ctx.fillStyle=["#ff8db8","#ffe4a8","#ffffff","#c9a7ff"][Math.floor(b.t)%4];ctx.fillRect(b.x,b.y,b.r,b.r*2);});if(++n<180)requestAnimationFrame(frame);else ctx.clearRect(0,0,c.width,c.height);}frame();}
+</script></body></html>
